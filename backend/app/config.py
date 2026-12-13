@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     database_url: str
     jwt_secret: str
     token_minutes: int = 60
+    frontend_origin: str = "http://localhost:5173"
 
 
 settings = Settings()
