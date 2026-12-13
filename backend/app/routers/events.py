@@ -5,7 +5,7 @@ from app.database import get_db
 from app.event_schemas import EventFilters, EventIn, EventOut
 from app.models import Event
 from app.security_deps import admin_user, current_user
-from app.services import events
+from app.services import bookings, events
 
 router = APIRouter(
     prefix="/api/events", tags=["events"], dependencies=[Depends(current_user)]
@@ -49,5 +49,8 @@ def update(event_id: int, body: EventIn, db: Session = Depends(get_db)):
 
 @router.delete("/{event_id}", status_code=204, dependencies=admin_only)
 def delete(event_id: int, db: Session = Depends(get_db)):
-    db.delete(find(db, event_id))
+    event = find(db, event_id)
+    if bookings.event_has_bookings(db, event_id):
+        raise HTTPException(409, "An event with bookings cannot be deleted")
+    db.delete(event)
     db.commit()
