@@ -46,10 +46,6 @@ The latest results are in [test-report.txt](test-report.txt).
 - Frontend tests cover only the event card.
 - On free hosting, the SQLite data resets when the server restarts.
 
-## Live demo
-
-ADD YOUR LINK, OR DELETE THIS SECTION.
-
 ## Screenshots
 
 ![Events](screenshots/events.png)
@@ -62,4 +58,4 @@ ADD YOUR LINK, OR DELETE THIS SECTION.
 
 **How it was used:** Claude planned the project and wrote the backend code, the backend tests, the frontend and the first draft of this README. I set up the project, ran the tests and committed the steps. The chat history is in `prompts/`.
 
-**My reflection:** WRITE THIS YOURSELF BEFORE SUBMITTING.
+**My reflection:** AI let me build a tested full-stack app in a few hours, far faster than I could have alone. Claude wrote most of the code, so my work was running each step, checking the test results, fixing terminal and Git mistakes and testing the app in the browser. I still need to study the code to fully own it, especially how booking prevents overselling. Next time I would write more of the logic myself, use smaller test-first steps and add database migrations.
